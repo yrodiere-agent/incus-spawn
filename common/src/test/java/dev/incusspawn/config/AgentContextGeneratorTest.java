@@ -19,6 +19,7 @@ class AgentContextGeneratorTest {
         var out = minimal();
         assertTrue(out.startsWith(AgentContextGenerator.HEADING + "\n"));
         assertTrue(out.contains("built from the `tpl-minimal` template"));
+        assertTrue(out.contains("Before starting work in each Git repository, fetch the latest main"));
         assertTrue(out.contains("Passwordless `sudo` is available"));
         assertTrue(out.contains("injected by a host-side TLS proxy"));
         assertTrue(out.contains("don't push branches, open PRs"));

@@ -1142,6 +1142,7 @@ Generation happens once per build, in both `buildFromScratch` and `buildFromPare
 So it sees the fully resolved image (every ancestor's tools and repos) rather than one layer at a time, and the repos it lists have actually been cloned by the time it is written.
 Do not move the call earlier to sit beside `writeEnvFile`: in `buildFromParent` that is before `cloneRepos`.
 Content comes from `AgentContextGenerator` (module `common`), a pure function that `GuestProvisioning.writeAgentContext()` feeds and writes — the same split as `EnvResolver`/`writeEnvFile`, and the reason the whole format is unit-testable without Incus.
+The shared preamble tells agents to fetch before starting repository work because a checkout in an instance can still reflect the day its image was built.
 
 **Stored once, linked into each agent's location** (#1788).
 `AgentInstructions` writes the primer to one file, `/etc/isx/agent-instructions.md`, root-owned and 0644.

@@ -16,7 +16,7 @@ import java.util.List;
  *
  * <h3>What belongs in this file</h3>
  * One test decides every line: <em>would omitting it cause a wrong action?</em> The
- * preamble earns its place by preventing four specific mistakes (working around a
+ * preamble earns its place by preventing specific mistakes (starting from a stale checkout; working around a
  * missing tool instead of installing it; hunting for API keys that are held by the
  * proxy; acting outside the requested scope; reinstalling or re-cloning what the
  * template already provides). Anything the agent would treat identically whether or not
@@ -51,6 +51,9 @@ public final class AgentContextGenerator {
 
             You are in an isx instance built from the `%s` template: a disposable, copy-on-write Linux box dedicated to this work.
 
+            - Before starting work in each Git repository, fetch the latest main from its
+              canonical remote (use its default branch if named differently). Base new work
+              on the fetched revision. Instance checkouts can be days out of date.
             - Passwordless `sudo` is available. If a tool you need is missing, install it
               rather than working around its absence — the box is disposable, so a bad
               install costs nothing.
